@@ -1,0 +1,163 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+  background: radial-gradient(circle at top, #2a0015, #000);
+  color: #ffe6f0;
+  overflow: hidden;
+  transition: background 1s ease;
+}
+
+/* Zoom effect */
+.zoomable {
+  transition: transform 1.2s ease;
+}
+
+.zoomable.zoom-in {
+  transform: scale(1.08);
+}
+
+/* Blush edges */
+#blush {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at center,
+    rgba(255, 105, 180, 0.3),
+    transparent 60%);
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+body.kiss-active #blush {
+  opacity: 1;
+}
+
+/* Screens */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+.screen.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.container {
+  width: 90%;
+  max-width: 500px;
+}
+
+/* Intro */
+h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 2.2rem;
+}
+
+.intro-text {
+  margin: 1.5rem 0;
+  font-size: 1.2rem;
+}
+
+.primary-btn {
+  padding: 14px 30px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(45deg, #ff4d88, #ff77aa);
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255, 77, 136, 0.4);
+  transition: 0.3s ease;
+}
+
+.primary-btn:hover {
+  transform: translateY(-3px);
+}
+
+/* Kiss mark */
+.kiss-mark {
+  font-size: 5rem;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: transform 0.8s ease, opacity 0.8s ease;
+}
+
+.kiss-mark.show {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+.kiss-text {
+  margin-top: 2rem;
+  font-family: "Playfair Display", serif;
+  font-size: 1.3rem;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.kiss-text.show {
+  opacity: 1;
+}
+
+/* Extra kiss burst */
+.extra-kiss {
+  position: fixed;
+  font-size: 2rem;
+  animation: burst 1s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes burst {
+  0% { transform: scale(0.5); opacity: 0; }
+  50% { transform: scale(1.5); opacity: 1; }
+  100% { transform: scale(0.5) translateY(-80px); opacity: 0; }
+}
+.hint-text{
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    opacity: 0;
+    color: rgba(255,230,240, 0.6);
+    transition: opacity 1.2s ease;
+}
+body.kiss-active .hint-text{
+    opacity: 1;
+}
+/* Floating hearts */
+#particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  font-size: 18px;
+  opacity: 0.6;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+  20% { opacity: 0.6; }
+  to {
+    transform: translateY(-20vh);
+    opacity: 0;
+  }
+}
